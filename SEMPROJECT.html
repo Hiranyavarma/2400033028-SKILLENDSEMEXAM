@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Paginate Student Records</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        .student { margin: 5px 0; }
+        button { padding: 5px 10px; margin: 10px; }
+    </style>
+</head>
+<body>
+
+<h2>Student Records (Pagination)</h2>
+
+<div id="studentList"></div>
+
+<button id="prevBtn">Previous</button>
+<button id="nextBtn">Next</button>
+
+<script>
+    // Sample large student list
+    const students = [];
+    for (let i = 1; i <= 100; i++) {
+        students.push("Student " + i);
+    }
+
+    const studentsPerPage = 10;
+    let currentPage = 1;
+
+    function displayStudents() {
+        const start = (currentPage - 1) * studentsPerPage;
+        const end = start + studentsPerPage;
+
+        const list = students.slice(start, end);
+
+        document.getElementById("studentList").innerHTML =
+            list.map(s => `<div class="student">${s}</div>`).join("");
+    }
+
+    document.getElementById("nextBtn").onclick = () => {
+        if (currentPage * studentsPerPage < students.length) {
+            currentPage++;
+            displayStudents();
+        }
+    };
+
+    document.getElementById("prevBtn").onclick = () => {
+        if (currentPage > 1) {
+            currentPage--;
+            displayStudents();
+        }
+    };
+
+    
+    displayStudents();
+</script>
+
+</body>
+</html>
